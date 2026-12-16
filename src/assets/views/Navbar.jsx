@@ -34,7 +34,7 @@ function Navbar() {
     <>
       <div
         ref={headerRef}
-        className="w-full bg-gray-950 items-center p-10 justify-center flex "
+        className="w-full bg-[#0A0A0A] items-center p-10 justify-center flex "
       >
         <div className="flex flex-col w-full">
           <div className="w-full flex items-center justify-center">
@@ -45,13 +45,13 @@ function Navbar() {
                   : "opacity-0"
               }`}
             >
-              <h1 className="text-4xl text-white font-black">Apex Flow</h1>
-              <h1 className="text-lg font-black text-red-900">
+              <h1 className="text-4xl text-[#D6D5D6] font-black">Apex Flow</h1>
+              <h1 className="text-lg font-black text-[#B4785E]">
                 Web Dev Agency
               </h1>
             </div>
             <div
-              className={`w-full h-2 rounded-2xl bg-red-900 transform origin-left transition-all duration-2000 ${
+              className={`w-full h-2 rounded-2xl bg-[#B4785E] transform origin-left transition-all duration-2000 ${
                 headerInView
                   ? "scale-x-100 scale-y-100"
                   : "scale-x-0 scale-y-80"
@@ -60,7 +60,7 @@ function Navbar() {
               {/* <button className="text-white ">Contact</button> */}
             </div>
           </div>
-          {/* <div className="w-full bg-red-900 h-1 mt-5"> </div> */}
+          {/* <div className="w-full bg-[#B4785E] h-1 mt-5"> </div> */}
         </div>
       </div>
     </>

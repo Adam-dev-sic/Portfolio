@@ -1,20 +1,33 @@
-import { title } from "process";
 import React, { useEffect, useRef, useState } from "react";
+
+/*
+  ─── APEX FLOW PALETTE (from the logo) ───────────────────────────────────────
+  Black ........ #0A0A0A   page background
+  Card ......... #141210   cards / panels (warm near-black)
+  Silver ....... #D6D5D6   headings + main text
+  Steel ........ #8A8A8C   secondary text
+  Shadow ....... #3A3838   borders, dividers, inactive dots
+  Copper ....... #B4785E   main accent (replaces red-900)
+  Copper light . #E5AC8B   highlights, tech labels, button gradient end
+  Copper dark .. #8B5A48   hover states, deep accents
+  Hero bar ..... #261A16   dark copper-brown band behind the profile image
+*/
 
 function useInView(threshold = 0.1) {
   const [isInView, setIsInView] = useState(false);
   const ref = useRef();
 
   useEffect(() => {
+    const el = ref.current;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) setIsInView(true);
       },
       { threshold },
     );
-    if (ref.current) observer.observe(ref.current);
+    if (el) observer.observe(el);
     return () => {
-      if (ref.current) observer.unobserve(ref.current);
+      if (el) observer.unobserve(el);
     };
   }, [threshold]);
 
@@ -22,6 +35,8 @@ function useInView(threshold = 0.1) {
 }
 
 // ─── Project data ────────────────────────────────────────────────────────────
+const TECH = "text-[#E5AC8B]"; // one color for all tech labels, change here
+
 const PROJECTS = [
   {
     title: "The Remuda",
@@ -30,8 +45,8 @@ const PROJECTS = [
     description:
       "A fully responsive restaurant website featuring an elegant menu with food photography, a location and contact section, and a warm dining atmosphere brought to life through modern design. Built to help restaurants attract customers and showcase their food and ambiance online.",
     tech: [
-      { label: "HTML", color: "text-orange-500" },
-      { label: "Tailwind", color: "text-blue-600" },
+      { label: "HTML", color: TECH },
+      { label: "Tailwind", color: TECH },
     ],
   },
   {
@@ -39,25 +54,23 @@ const PROJECTS = [
     href: "https://foraged-fare-pu97nd30m-adams-projects-7c5b4675.vercel.app/",
     image: "/images/foraged.png",
     description:
-      "Foraged Fare is a fully responsive website featuring a emnu section along with food photography, a location and contact section, along with a table reservation feature and a warm dining atmosphere brought to life through modern design. Built to help restaurants attract customers and showcase their food and ambiance online.",
+      "Foraged Fare is a fully responsive website featuring a menu section along with food photography, a location and contact section, along with a table reservation feature and a warm dining atmosphere brought to life through modern design. Built to help restaurants attract customers and showcase their food and ambiance online.",
     tech: [
-      { label: "HTML", color: "text-orange-500" },
-      { label: "CSS", color: "text-blue-500" },
+      { label: "HTML", color: TECH },
+      { label: "CSS", color: TECH },
     ],
   },
   {
     title: "Golden Orchard",
     href: "https://golden-orchard-5o2q.vercel.app/index.html",
     image: "/images/golden.png",
-
     description:
       "Golden Orchard is a fully responsive website featuring a menu section along with food photography, and a warm dining atmosphere brought to life through modern design. Built to help restaurants attract customers and showcase their food and ambiance online.",
     tech: [
-      { label: "HTML", color: "text-orange-500" },
-      { label: "CSS", color: "text-blue-500" },
+      { label: "HTML", color: TECH },
+      { label: "CSS", color: TECH },
     ],
   },
-
   {
     title: "Marketing Agency",
     href: "https://digital-agency-webpage-ten.vercel.app/",
@@ -65,12 +78,11 @@ const PROJECTS = [
     description:
       "Marketix is a modern web project designed to showcase a digital agency's services, branding, and client-focused approach. The platform highlights key offerings such as social media management, advertising, and content creation through a clean and engaging layout.",
     tech: [
-      { label: "HTML", color: "text-orange-500" },
-      { label: "CSS", color: "text-blue-500" },
-      { label: "React", color: "text-cyan-400" },
+      { label: "HTML", color: TECH },
+      { label: "CSS", color: TECH },
+      { label: "React", color: TECH },
     ],
   },
-
   {
     title: "Netflix Copy",
     href: "https://netflix-by-me-ivory.vercel.app/",
@@ -78,9 +90,9 @@ const PROJECTS = [
     description:
       "A Netflix-inspired UI built to improve my ability to replicate real-world designs with precision. By studying the original interface, I recreated core features like sliders, hover effects, and custom navigation, focusing on detail and user experience.",
     tech: [
-      { label: "Next.js", color: "text-slate-400" },
-      { label: "React", color: "text-cyan-400" },
-      { label: "Tailwind", color: "text-teal-400" },
+      { label: "Next.js", color: TECH },
+      { label: "React", color: TECH },
+      { label: "Tailwind", color: TECH },
     ],
   },
   {
@@ -90,10 +102,10 @@ const PROJECTS = [
     description:
       "A goal-tracking system that helps you organize and link yearly, monthly, weekly, and daily goals. Set progress percentages, manage points, and track achievements while keeping everything interconnected. Designed to motivate, visualize progress, and make goal-setting fun and rewarding.",
     tech: [
-      { label: "React", color: "text-cyan-400" },
-      { label: "(Vite)", color: "text-purple-800" },
-      { label: "Node", color: "text-green-600" },
-      { label: "Tailwind", color: "text-blue-600" },
+      { label: "React", color: TECH },
+      { label: "(Vite)", color: TECH },
+      { label: "Node", color: TECH },
+      { label: "Tailwind", color: TECH },
     ],
   },
   {
@@ -103,11 +115,11 @@ const PROJECTS = [
     description:
       "A full-featured e-commerce platform selling clothing, built end-to-end with payment integration, an admin dashboard, product management, order tracking, and user authentication. Focused on a clean shopping experience with real-world functionality.",
     tech: [
-      { label: "React", color: "text-cyan-400" },
-      { label: "Node.js", color: "text-green-600" },
-      { label: "Stripe", color: "text-indigo-400" },
-      { label: "Tailwind", color: "text-teal-400" },
-      { label: "Supabase", color: "text-emerald-400" },
+      { label: "React", color: TECH },
+      { label: "Node.js", color: TECH },
+      { label: "Stripe", color: TECH },
+      { label: "Tailwind", color: TECH },
+      { label: "Supabase", color: TECH },
     ],
   },
 ];
@@ -129,25 +141,25 @@ function ProjectRow({ project, index, visible }) {
       <span className="2xl:w-[35%] lg:w-[50%] 2xl:ml-[8%]">
         {project.href ? (
           <a href={project.href} target="_blank" rel="noreferrer">
-            <h1 className="text-red-900 hover:cursor-pointer text-3xl font-bold hidden lg:inline-block relative underline-anim">
+            <h1 className="text-[#B4785E] hover:cursor-pointer text-3xl font-bold hidden lg:inline-block relative underline-anim">
               {project.title}
             </h1>
           </a>
         ) : (
-          <h1 className="text-red-900 text-3xl font-bold hidden lg:inline-block relative underline-anim">
+          <h1 className="text-[#B4785E] text-3xl font-bold hidden lg:inline-block relative underline-anim">
             {project.title}
           </h1>
         )}
-        <p className="text-white mt-10 text-center lg:text-left text-lg">
+        <p className="text-[#D6D5D6] mt-10 text-center lg:text-left text-lg">
           {project.description}
           <br />
           <span className="ml-4">
-            <span className="text-red-900 font-bold">Tech Used: </span>
+            <span className="text-[#B4785E] font-bold">Tech Used: </span>
             {project.tech.map((t, i) => (
               <span key={i}>
                 <span className={t.color}>{t.label}</span>
                 {i < project.tech.length - 1 && (
-                  <span className="text-white">, </span>
+                  <span className="text-[#8A8A8C]">, </span>
                 )}
               </span>
             ))}
@@ -158,26 +170,26 @@ function ProjectRow({ project, index, visible }) {
       {/* Image side */}
       <div className="w-[90%] xl:w-[55%] lg:w-[55%] 2xl:w-[37%] lg:mt-[16%] xl:mt-[16%] 2xl:mt-[8.5%] h-[50%] lg:h-[30%]">
         <img
-          className="w-full h-full ease-in-out rounded-4xl border-2 border-gray-600 hover:cursor-pointer hover:border-gray-800 opacity-70 hover:opacity-100 transition duration-300"
+          className="w-full h-full ease-in-out rounded-4xl border-2 border-[#3A3838] hover:cursor-pointer hover:border-[#B4785E] opacity-70 hover:opacity-100 transition duration-300"
           src={project.image}
           alt={project.title}
           onError={(e) => {
-            e.target.style.background = "#1a1a2e";
+            e.target.style.background = "#141210";
             e.target.style.minHeight = "200px";
             e.target.src =
-              "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='340' viewBox='0 0 600 340'%3E%3Crect fill='%231a1a2e' width='600' height='340'/%3E%3Ctext fill='%23ffffff' font-family='sans-serif' font-size='24' x='50%25' y='50%25' text-anchor='middle' dominant-baseline='middle'%3E" +
+              "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='340' viewBox='0 0 600 340'%3E%3Crect fill='%23141210' width='600' height='340'/%3E%3Ctext fill='%23D6D5D6' font-family='sans-serif' font-size='24' x='50%25' y='50%25' text-anchor='middle' dominant-baseline='middle'%3E" +
               encodeURIComponent(project.title) +
               "%3C/text%3E%3C/svg%3E";
           }}
         />
         {project.href ? (
           <a href={project.href} target="_blank" rel="noreferrer">
-            <h1 className="hover:underline text-3xl text-red-900 lg:text-white font-black text-center mt-3 hover:cursor-pointer">
+            <h1 className="hover:underline text-3xl text-[#B4785E] lg:text-[#D6D5D6] font-black text-center mt-3 hover:cursor-pointer">
               {project.title}
             </h1>
           </a>
         ) : (
-          <h1 className="text-3xl text-red-900 lg:text-white font-black text-center mt-3">
+          <h1 className="text-3xl text-[#B4785E] lg:text-[#D6D5D6] font-black text-center mt-3">
             {project.title}
           </h1>
         )}
@@ -215,9 +227,9 @@ function PricingModal({
         className="relative z-10 w-[92%] max-w-md max-h-[90vh] overflow-y-auto rounded-2xl border shadow-2xl flex flex-col"
         style={{
           background: featured
-            ? "linear-gradient(160deg, #130a0c 0%, #0d0608 100%)"
-            : "linear-gradient(160deg, #0d1117 0%, #0A0E16 100%)",
-          borderColor: featured ? "#7f1d1d" : "rgba(255,255,255,0.08)",
+            ? "linear-gradient(160deg, #1a1210 0%, #0d0908 100%)"
+            : "linear-gradient(160deg, #141210 0%, #0A0A0A 100%)",
+          borderColor: featured ? "#8B5A48" : "rgba(255,255,255,0.08)",
           animation: "modalIn 0.4s cubic-bezier(0.34,1.56,0.64,1) forwards",
         }}
       >
@@ -226,8 +238,8 @@ function PricingModal({
           className="absolute top-0 left-0 right-0 h-px rounded-t-2xl"
           style={{
             background: featured
-              ? "linear-gradient(90deg, transparent, #991b1b, #ef4444, #991b1b, transparent)"
-              : "linear-gradient(90deg, transparent, rgba(127,29,29,0.5), transparent)",
+              ? "linear-gradient(90deg, transparent, #8B5A48, #E5AC8B, #8B5A48, transparent)"
+              : "linear-gradient(90deg, transparent, rgba(180,120,94,0.5), transparent)",
           }}
         />
 
@@ -236,7 +248,7 @@ function PricingModal({
           className="px-7 pt-8 pb-5 border-b"
           style={{
             borderColor: featured
-              ? "rgba(127,29,29,0.2)"
+              ? "rgba(180,120,94,0.2)"
               : "rgba(255,255,255,0.05)",
           }}
         >
@@ -245,22 +257,22 @@ function PricingModal({
               <div
                 className="w-11 h-11 rounded-xl flex items-center justify-center text-xl flex-shrink-0"
                 style={{
-                  background: "rgba(127,29,29,0.2)",
-                  border: "1px solid rgba(127,29,29,0.35)",
+                  background: "rgba(180,120,94,0.15)",
+                  border: "1px solid rgba(180,120,94,0.35)",
                 }}
               >
                 {icon}
               </div>
               <div>
-                <h2 className="text-xl font-black text-white">{title}</h2>
-                <p className="text-xs text-gray-500 mt-0.5 font-medium">
+                <h2 className="text-xl font-black text-[#D6D5D6]">{title}</h2>
+                <p className="text-xs text-[#8A8A8C] mt-0.5 font-medium">
                   {tagline}
                 </p>
               </div>
             </div>
             <button
               onClick={onClose}
-              className="text-gray-600 hover:text-white transition-colors mt-1 flex-shrink-0 hover:cursor-pointer"
+              className="text-[#8A8A8C] hover:text-[#D6D5D6] transition-colors mt-1 flex-shrink-0 hover:cursor-pointer"
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
                 <path
@@ -284,15 +296,15 @@ function PricingModal({
                 animation: `featureIn 0.3s ease ${0.08 + i * 0.05}s both`,
               }}
             >
-              <span className="text-red-600 mt-0.5 flex-shrink-0 font-black text-sm">
+              <span className="text-[#B4785E] mt-0.5 flex-shrink-0 font-black text-sm">
                 ✓
               </span>
               <div>
-                <span className="text-white font-semibold text-sm">
+                <span className="text-[#D6D5D6] font-semibold text-sm">
                   {f.label}
                 </span>
                 {f.desc && (
-                  <p className="text-gray-500 text-xs mt-0.5">{f.desc}</p>
+                  <p className="text-[#8A8A8C] text-xs mt-0.5">{f.desc}</p>
                 )}
               </div>
             </div>
@@ -304,11 +316,11 @@ function PricingModal({
           <div
             className="mx-7 mb-5 rounded-xl p-3.5"
             style={{
-              background: "rgba(127,29,29,0.08)",
-              border: "1px solid rgba(127,29,29,0.18)",
+              background: "rgba(180,120,94,0.08)",
+              border: "1px solid rgba(180,120,94,0.2)",
             }}
           >
-            <p className="text-gray-400 text-xs font-medium">{note}</p>
+            <p className="text-[#8A8A8C] text-xs font-medium">{note}</p>
           </div>
         )}
 
@@ -316,18 +328,18 @@ function PricingModal({
         <div className="px-7 pb-7 flex gap-3">
           <button
             onClick={onClose}
-            className="flex-1 h-11 rounded-xl border border-white/10 text-gray-500 hover:text-white hover:border-white/20 text-sm font-bold transition-all duration-200 hover:cursor-pointer"
+            className="flex-1 h-11 rounded-xl border border-white/10 text-[#8A8A8C] hover:text-[#D6D5D6] hover:border-white/20 text-sm font-bold transition-all duration-200 hover:cursor-pointer"
           >
             Close
           </button>
           <a
             href={mailtoLink}
-            className="flex-1 h-11 rounded-xl text-white text-sm font-black flex items-center justify-center gap-2 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
+            className="flex-1 h-11 rounded-xl text-[#0A0A0A] text-sm font-black flex items-center justify-center gap-2 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
             style={{
               background: featured
-                ? "linear-gradient(135deg, #7f1d1d, #991b1b)"
-                : "rgba(127,29,29,0.8)",
-              boxShadow: featured ? "0 0 20px rgba(127,29,29,0.45)" : "none",
+                ? "linear-gradient(135deg, #B4785E, #E5AC8B)"
+                : "#B4785E",
+              boxShadow: featured ? "0 0 20px rgba(180,120,94,0.45)" : "none",
             }}
           >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
@@ -357,6 +369,7 @@ function PricingModal({
 function Body() {
   const [loaded, setLoaded] = useState(false);
   const [headerRef, headerInView] = useInView(0.3);
+  const [barRef, barInView] = useInView(0.3); // dedicated ref for the full-width bar
   const [imageRef, imageInView] = useInView(0.3);
   const [techStackRef, techStackInView] = useInView(0.3);
   const [lineRef, lineInView] = useInView(0.3);
@@ -470,7 +483,8 @@ function Body() {
 
   return (
     <>
-      <div className="min-h-screen bg-gray-950 py-10 px-3 lg:px-25 xl:px-35 lg:py-15 2xl:px-45">
+      {/* overflow-x-clip hides the w-screen scrollbar overflow without breaking `sticky` */}
+      <div className="min-h-screen overflow-x-clip bg-[#0A0A0A] py-10 px-3 lg:px-25 xl:px-35 lg:py-15 2xl:px-45">
         {/* ── HERO / ABOUT ─────────────────────────────────────────────── */}
         <section>
           <span
@@ -481,27 +495,25 @@ function Body() {
                 : "opacity-0"
             }`}
           >
-            <h1 className="text-color-red-950 font-black text-red-900 text-6xl">
-              Welcome{" "}
-            </h1>
+            <h1 className="font-black text-[#B4785E] text-6xl">Welcome </h1>
           </span>
-          <div className="flex flex-col w-full mt-20 items-center justify-center">
-            <div className="sticky w-full flex items-center justify-center">
+          <div className="flex flex-col  mt-10 items-center justify-center">
+            <div className="sticky flex items-center justify-center">
               <div
-                ref={imageRef}
-                className={`h-60 lg:h-90 bottom-3 w-screen absolute z-0 bg-[#27181f] ${
-                  imageInView
+                ref={barRef}
+                className={`h-60 lg:h-80 bottom-10 w-screen absolute z-0 bg-[#261A16] ${
+                  barInView
                     ? "animate-slide-in-bottom animate-duration-300 opacity-100"
                     : "opacity-100"
                 }`}
               ></div>
               <div
                 id="my skill set"
-                className="text-white z-50 w-80 h-80 lg:w-125 lg:h-125 relative text-center"
+                className="text-[#D6D5D6] z-50 w-80 h-80 lg:w-125 lg:h-125 relative text-center"
               >
                 <img
                   ref={imageRef}
-                  src="/images/Snapchat-418546523.jpg"
+                  src="/images/MainImage.png"
                   className={`w-full h-full z-50 rounded-full relative object-cover ${
                     imageInView
                       ? "animate-blink animate-delay-500 animate-duration-700"
@@ -514,24 +526,24 @@ function Body() {
 
             <div
               id="About Apex Flow"
-              className="text-white lg:w-[60%] w-full px-10 py-14 h-full text-center"
+              className="text-[#D6D5D6] lg:w-[60%] w-full px-10 py-14 h-full text-center"
               style={{ fontFamily: "'Sora', sans-serif" }}
             >
               <span className="flex flex-col items-center space-y-6">
                 {/* Eyebrow label */}
-                <span className="flex items-center gap-3 text-[0.6rem] tracking-[0.35em] uppercase text-gray-500 font-medium">
-                  <span className="w-8 h-px bg-gray-700 inline-block" />
+                <span className="flex items-center gap-3 text-[0.6rem] tracking-[0.35em] uppercase text-[#8A8A8C] font-medium">
+                  <span className="w-8 h-px bg-[#3A3838] inline-block" />
                   Who We Are
-                  <span className="w-8 h-px bg-gray-700 inline-block" />
+                  <span className="w-8 h-px bg-[#3A3838] inline-block" />
                 </span>
 
                 {/* Headline */}
                 <h1 className="text-5xl lg:text-6xl font-extrabold leading-[1.05] tracking-tight">
                   We Are{" "}
                   <span
-                    className="text-red-900 inline-block relative"
+                    className="text-[#B4785E] inline-block relative"
                     style={{
-                      textShadow: "0 0 60px rgba(127,29,29,0.35)",
+                      textShadow: "0 0 60px rgba(180,120,94,0.35)",
                     }}
                   >
                     Apex Flow
@@ -539,15 +551,15 @@ function Body() {
                 </h1>
 
                 {/* Divider accent */}
-                <span className="w-12 h-[2px] bg-red-900 rounded-full opacity-70" />
+                <span className="w-12 h-[2px] bg-[#B4785E] rounded-full opacity-70" />
 
                 {/* Body text */}
                 <p
                   className="text-[1rem] leading-[1.95] font-light max-w-xl mx-auto"
-                  style={{ color: "#b0a9a0" }}
+                  style={{ color: "#A9A7A7" }}
                 >
                   A{" "}
-                  <span className="text-white font-semibold">
+                  <span className="text-[#D6D5D6] font-semibold">
                     professional web development studio
                   </span>{" "}
                   built on one conviction — that every business deserves a
@@ -559,7 +571,7 @@ function Body() {
                     className="font-semibold"
                     style={{
                       background:
-                        "linear-gradient(135deg, #9ca3af, #e5e7eb, #ffffff)",
+                        "linear-gradient(135deg, #8A8A8C, #D6D5D6, #EDEBEB)",
                       WebkitBackgroundClip: "text",
                       WebkitTextFillColor: "transparent",
                     }}
@@ -570,7 +582,7 @@ function Body() {
                   with precision, care, and a relentless focus on results.
                   Whether you need a landing page or a complex custom system, we
                   handle it{" "}
-                  <span className="text-white font-semibold">
+                  <span className="text-[#D6D5D6] font-semibold">
                     end to end, without compromise.
                   </span>
                 </p>
@@ -578,7 +590,7 @@ function Body() {
                 {/* Tagline */}
                 <p
                   className="text-[0.7rem] tracking-[0.25em] uppercase font-medium mt-2"
-                  style={{ color: "#4b3030" }}
+                  style={{ color: "#8B5A48" }}
                 >
                   Built Different. Delivered Right.
                 </p>
@@ -597,14 +609,14 @@ function Body() {
                   behavior: "smooth",
                 })
               }
-              className="text-4xl text-red-900 relative underline-anim hover:cursor-pointer inline-block font-black"
+              className="text-4xl text-[#B4785E] relative underline-anim hover:cursor-pointer inline-block font-black"
             >
               My Tech Stack
             </h1>
           </span>
           <div
             ref={techStackRef}
-            className={`rounded-4xl h-fit items-center justify-center gap-6 w-full bg-[#0A0E16] mt-8 p-8 flex flex-wrap ${
+            className={`rounded-4xl h-fit items-center justify-center gap-6 w-full bg-[#141210] mt-8 p-8 flex flex-wrap ${
               techStackInView
                 ? "animate-fade-in-up animate-duration-500"
                 : "opacity-0"
@@ -634,7 +646,7 @@ function Body() {
         {/* ── PROJECTS ─────────────────────────────────────────────────── */}
         <section ref={lineRef} className="relative lg:p-10 xl:p-5 2xl:p-0">
           <div
-            className={`absolute h-full w-1 bg-red-900 max-lg:hidden rounded-2xl left-0 ${
+            className={`absolute h-full w-1 bg-[#B4785E] max-lg:hidden rounded-2xl left-0 ${
               lineInView
                 ? "scale-y-100 transition duration-3000 origin-top"
                 : "scale-y-0"
@@ -643,7 +655,7 @@ function Body() {
 
           <div
             ref={myProjectTextRef}
-            className={`2xl:ml-[7%] text-4xl font-black text-red-900 mt-25 ${
+            className={`2xl:ml-[7%] text-4xl font-black text-[#B4785E] mt-25 ${
               myProjectTextInView
                 ? "animate-slide-in-left animate-duration-500 opacity-100"
                 : "opacity-0"
@@ -671,15 +683,15 @@ function Body() {
                 <span
                   className={`inline-block rounded-full transition-all duration-400 ${
                     activePage === i
-                      ? "w-8 h-3 bg-red-900"
-                      : "w-3 h-3 bg-gray-700 group-hover:bg-red-950"
+                      ? "w-8 h-3 bg-[#B4785E]"
+                      : "w-3 h-3 bg-[#3A3838] group-hover:bg-[#8B5A48]"
                   }`}
                 />
                 <span
                   className={`text-sm font-black transition-all duration-300 ${
                     activePage === i
-                      ? "text-red-900 opacity-100"
-                      : "text-gray-600 group-hover:text-gray-400 opacity-70"
+                      ? "text-[#B4785E] opacity-100"
+                      : "text-[#8A8A8C] group-hover:text-[#D6D5D6] opacity-70"
                   }`}
                 >
                   {i === 0
@@ -688,9 +700,9 @@ function Body() {
                 </span>
               </button>
             ))}
-            <div className="flex-1 h-px bg-gray-800 ml-2 max-w-xs" />
-            <span className="text-gray-600 text-sm font-black ml-auto">
-              <span className="text-red-900">
+            <div className="flex-1 h-px bg-[#3A3838] ml-2 max-w-xs" />
+            <span className="text-[#8A8A8C] text-sm font-black ml-auto">
+              <span className="text-[#B4785E]">
                 {String(activePage + 1).padStart(2, "0")}
               </span>
               {" / "}
@@ -698,7 +710,8 @@ function Body() {
             </span>
           </div>
 
-          <div ref={projectsSectionRef}>
+          {/* (removed the duplicate projectsSectionRef that was here) */}
+          <div>
             {PAGES[activePage].map((project, index) => (
               <ProjectRow
                 key={`${activePage}-${project.title}`}
@@ -716,7 +729,7 @@ function Body() {
               className={`flex items-center gap-2 text-sm font-black transition-all duration-300 hover:cursor-pointer ${
                 activePage === 0
                   ? "opacity-20 pointer-events-none"
-                  : "text-red-900 hover:scale-105"
+                  : "text-[#B4785E] hover:scale-105"
               }`}
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
@@ -738,8 +751,8 @@ function Body() {
                   onClick={() => switchPage(i)}
                   className={`rounded-full transition-all duration-400 hover:cursor-pointer ${
                     activePage === i
-                      ? "w-6 h-2 bg-red-900"
-                      : "w-2 h-2 bg-gray-700 hover:bg-red-950"
+                      ? "w-6 h-2 bg-[#B4785E]"
+                      : "w-2 h-2 bg-[#3A3838] hover:bg-[#8B5A48]"
                   }`}
                 />
               ))}
@@ -751,7 +764,7 @@ function Body() {
               className={`flex items-center gap-2 text-sm font-black transition-all duration-300 hover:cursor-pointer ${
                 activePage === PAGES.length - 1
                   ? "opacity-20 pointer-events-none"
-                  : "text-red-900 hover:scale-105"
+                  : "text-[#B4785E] hover:scale-105"
               }`}
             >
               Next
@@ -772,7 +785,7 @@ function Body() {
         <section>
           <div
             ref={servicesTextRef}
-            className={`text-center text-4xl font-black hover:cursor-pointer text-red-900 mt-25 ${
+            className={`text-center text-4xl font-black hover:cursor-pointer text-[#B4785E] mt-25 ${
               servicesTextInView
                 ? "animate-slide-in-left animate-duration-400 transition duration-300 opacity-100"
                 : "opacity-0"
@@ -783,7 +796,7 @@ function Body() {
 
           {/* Subtitle */}
           <p
-            className={`text-center text-gray-500 text-sm font-medium mt-3 transition-opacity duration-700 ${servicesTextInView ? "opacity-100" : "opacity-0"}`}
+            className={`text-center text-[#8A8A8C] text-sm font-medium mt-3 transition-opacity duration-700 ${servicesTextInView ? "opacity-100" : "opacity-0"}`}
           >
             Choose a plan that fits your needs — all include professional
             delivery and full support.
@@ -802,13 +815,13 @@ function Body() {
                   className="relative flex flex-col w-full lg:w-[30%] rounded-2xl p-7"
                   style={{
                     background: plan.featured
-                      ? "linear-gradient(160deg, #130a0c 0%, #0d0608 60%, #110a0e 100%)"
-                      : "#0A0E16",
+                      ? "linear-gradient(160deg, #1a1210 0%, #0d0908 60%, #140e0c 100%)"
+                      : "#141210",
                     border: plan.featured
-                      ? "2px solid #7f1d1d"
-                      : "1px solid #1e2433",
+                      ? "2px solid #8B5A48"
+                      : "1px solid #3A3838",
                     boxShadow: plan.featured
-                      ? "0 0 60px rgba(127,29,29,0.25), inset 0 0 60px rgba(127,29,29,0.03)"
+                      ? "0 0 60px rgba(180,120,94,0.2), inset 0 0 60px rgba(180,120,94,0.03)"
                       : "none",
                     opacity: servicesInView ? 1 : 0,
                     transform: servicesInView
@@ -823,11 +836,11 @@ function Body() {
                   {plan.badge && (
                     <div className="absolute -top-4 left-1/2 -translate-x-1/2 z-10">
                       <span
-                        className="text-white text-xs font-black px-5 py-1.5 rounded-full uppercase tracking-widest whitespace-nowrap"
+                        className="text-[#0A0A0A] text-xs font-black px-5 py-1.5 rounded-full uppercase tracking-widest whitespace-nowrap"
                         style={{
                           background:
-                            "linear-gradient(135deg, #7f1d1d, #991b1b)",
-                          boxShadow: "0 0 24px rgba(127,29,29,0.7)",
+                            "linear-gradient(135deg, #B4785E, #E5AC8B)",
+                          boxShadow: "0 0 24px rgba(180,120,94,0.5)",
                         }}
                       >
                         {plan.badge}
@@ -841,7 +854,7 @@ function Body() {
                       className="absolute top-0 left-0 right-0 h-px rounded-t-2xl"
                       style={{
                         background:
-                          "linear-gradient(90deg, transparent, #991b1b, #ef4444, #991b1b, transparent)",
+                          "linear-gradient(90deg, transparent, #8B5A48, #E5AC8B, #8B5A48, transparent)",
                       }}
                     />
                   )}
@@ -850,24 +863,24 @@ function Body() {
                   <div className={plan.badge ? "mt-3" : ""}>
                     <p
                       className="text-xs font-black uppercase tracking-widest mb-2"
-                      style={{ color: plan.featured ? "#7f1d1d" : "#4b5563" }}
+                      style={{ color: plan.featured ? "#B4785E" : "#8A8A8C" }}
                     >
                       {plan.label}
                     </p>
-                    <h2 className="text-white font-black text-2xl">
+                    <h2 className="text-[#D6D5D6] font-black text-2xl">
                       {plan.title}
                     </h2>
 
                     {/* Price */}
                     <div className="flex items-end gap-2 mt-4">
                       <span
-                        className="font-black text-white"
+                        className="font-black text-[#D6D5D6]"
                         style={{ fontSize: "2.4rem", lineHeight: 1 }}
                       >
                         {plan.price}
                       </span>
                     </div>
-                    <p className="text-gray-600 text-xs mt-1 font-medium">
+                    <p className="text-[#8A8A8C] text-xs mt-1 font-medium">
                       {plan.sub}
                     </p>
                   </div>
@@ -877,8 +890,8 @@ function Body() {
                     className="my-5 h-px"
                     style={{
                       background: plan.featured
-                        ? "rgba(127,29,29,0.25)"
-                        : "#1e2433",
+                        ? "rgba(180,120,94,0.25)"
+                        : "#3A3838",
                     }}
                   />
 
@@ -889,7 +902,7 @@ function Body() {
                         <span
                           className="flex-shrink-0 mt-0.5 font-black text-sm"
                           style={{
-                            color: plan.featured ? "#ef4444" : "#7f1d1d",
+                            color: plan.featured ? "#E5AC8B" : "#B4785E",
                           }}
                         >
                           ✓
@@ -897,7 +910,7 @@ function Body() {
                         <span
                           className="text-sm font-medium"
                           style={{
-                            color: plan.featured ? "#e5e7eb" : "#9ca3af",
+                            color: plan.featured ? "#D6D5D6" : "#A9A7A7",
                           }}
                         >
                           {f}
@@ -910,21 +923,21 @@ function Body() {
                   <div className="flex gap-3">
                     <button
                       onClick={plan.onDetails}
-                      className="flex-1 h-11 rounded-xl text-sm font-bold transition-all duration-200 hover:cursor-pointer hover:text-white"
+                      className="flex-1 h-11 rounded-xl text-sm font-bold transition-all duration-200 hover:cursor-pointer hover:text-[#D6D5D6]"
                       style={{
                         border: plan.featured
-                          ? "1px solid rgba(127,29,29,0.35)"
+                          ? "1px solid rgba(180,120,94,0.4)"
                           : "1px solid rgba(255,255,255,0.08)",
-                        color: "#6b7280",
+                        color: "#8A8A8C",
                       }}
                       onMouseEnter={(e) => {
                         e.currentTarget.style.borderColor = plan.featured
-                          ? "rgba(127,29,29,0.7)"
+                          ? "rgba(180,120,94,0.8)"
                           : "rgba(255,255,255,0.18)";
                       }}
                       onMouseLeave={(e) => {
                         e.currentTarget.style.borderColor = plan.featured
-                          ? "rgba(127,29,29,0.35)"
+                          ? "rgba(180,120,94,0.4)"
                           : "rgba(255,255,255,0.08)";
                       }}
                     >
@@ -932,13 +945,13 @@ function Body() {
                     </button>
                     <a
                       href={`mailto:adamforbusiness01@gmail.com?subject=${encodeURIComponent(plan.emailSubject)}&body=${encodeURIComponent(plan.emailBody)}`}
-                      className="flex-1 h-11 rounded-xl text-white text-sm font-black flex items-center justify-center transition-all duration-200 hover:scale-[1.03] active:scale-[0.97]"
+                      className="flex-1 h-11 rounded-xl text-[#0A0A0A] text-sm font-black flex items-center justify-center transition-all duration-200 hover:scale-[1.03] active:scale-[0.97]"
                       style={{
                         background: plan.featured
-                          ? "linear-gradient(135deg, #7f1d1d, #991b1b)"
-                          : "rgba(127,29,29,0.75)",
+                          ? "linear-gradient(135deg, #B4785E, #E5AC8B)"
+                          : "#B4785E",
                         boxShadow: plan.featured
-                          ? "0 0 24px rgba(127,29,29,0.45)"
+                          ? "0 0 24px rgba(180,120,94,0.45)"
                           : "none",
                       }}
                     >
