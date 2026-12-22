@@ -1,256 +1,48 @@
-import React, { useEffect, useRef, useState } from "react";
-function useInView(threshold = 0.1) {
-  const [isInView, setIsInView] = useState(false);
-  const ref = useRef();
+import React from "react";
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) setIsInView(true);
-      },
-      { threshold }
-    );
-
-    if (ref.current) observer.observe(ref.current);
-
-    return () => {
-      if (ref.current) observer.unobserve(ref.current);
-    };
-  }, [threshold]);
-
-  return [ref, isInView];
-}
+const FLAGS = [["usa", "English"], ["germany", "German"], ["algeria", "Arabic"], ["france", "French"], ["japan", "Japanese"]];
+const SOCIALS = [
+  ["twitter", "https://x.com/El_cazzador01"],
+  ["facebook", "https://www.facebook.com/profile.php?id=61583826608232"],
+  ["instagram", "https://www.instagram.com/cazzador01/"],
+  ["linkedin", "https://www.linkedin.com/in/adam-yakoub-28635221a/"],
+  ["github", "https://github.com/Adam-dev-sic?tab=repositories"],
+];
 
 function Footer() {
-  const [footerRef, footerInView] = useInView(0.3);
-  const [mediaRef, mediaInView] = useInView(0.2);
-
   return (
-    <div
-      ref={footerRef}
-      className="w-full bg-[#0A0A0A] p-10 border-t-8 border-[#B4785E] "
-    >
-      <div className="flex flex-col items-center justify-center space-y-3.5 ">
-        <div>
-          <p className="animate-pulse animate-duration-500 text-[#8A8A8C] font-medium">
-            Make your dream website come true
-          </p>
-        </div>
-        <div>
-          <h1
-            className={`font-black text-4xl text-[#B4785E] ${
-              footerInView
-                ? "animate-flip-in-x animate-duration-900"
-                : "opacity-0"
-            }`}
-          >
-            Let's Start!
-          </h1>
-        </div>
-      </div>
-      <div className="flex flex-col space-y-10 justify-between mt-5 lg:flex-row">
-        <div className="lg:w-[49%] mt-10 lg:mt-0 w-full flex items-center justify-center">
-          <h1
-            className={`xl:text-4xl text-2xl lg:text-3xl  lg:border-b-2 lg:border-[#3A3838] hover:border-[#B4785E] pb-3  decoration-[#3A3838] decoration-3 underline-offset-20 hover:cursor-pointer hover:decoration-[#B4785E] transition duration-500 text-[#D6D5D6] drop-shadow-[0_0_10px_rgba(229,172,139,0.25)] font-black ${
-              footerInView
-                ? "animate-bounce-fade-in animate-delay-600"
-                : "opacity-0"
-            }`}
-          >
-            Adamforbusiness01@gmail.com
-          </h1>
-        </div>
-        <div
-          className={`w-full h-0.5 lg:w-0.5 lg:h-50 bg-[#8B5A48] ${
-            footerInView
-              ? "animate-expand-horizontally lg:animate-expand-vertically animate-delay-700 opacity-100 transition duration-300"
-              : "opacity-0"
-          }`}
-        ></div>
-        <div className="w-full lg:w-[49%] flex items-center justify-center">
-          <div className="flex items-center justify-center w-full">
-            <div
-              className={`w-18 -mt-15 lg:-mt-5 h-18 ${
-                footerInView ? "animate-fade-in animate-delay-800" : "opacity-0"
-              }`}
-            >
-              {" "}
-              <img
-                className="w-full h-full"
-                src="/images/language.svg"
-                alt=""
-              />
-            </div>
-            <div className="flex 2xl:w-[40%]  space-y-5 items-center justify-center flex-col">
-              <h1
-                className={`text-3xl lg:border-b-2 border-[#3A3838] hover:border-[#B4785E] pb-3 hover:cursor-pointer hover:decoration-[#B4785E] transition duration-500 decoration-[#3A3838] decoration-3 underline-offset-20 drop-shadow-[0_0_10px_rgba(229,172,139,0.25)] text-[#D6D5D6] font-black ${
-                  footerInView
-                    ? "animate-bounce-fade-in animate-delay-800"
-                    : "opacity-0"
-                }`}
-              >
-                +213 553 567 938
-              </h1>
-              <div className="flex  items-center justify-center gap-4 flex-wrap">
-                <div
-                  className={`w-12 h-12 rounded-full  border-[#3A3838] ${
-                    footerInView
-                      ? "animate-flip-in-x animate-delay-900 opacity-100 duration-300 delay-1000"
-                      : "opacity-0"
-                  }`}
-                >
-                  {" "}
-                  <img className="w-full h-full" src="/images/usa.svg" alt="" />
-                </div>
-                <div
-                  className={`w-12 h-12 rounded-full  border-[#3A3838] ${
-                    footerInView
-                      ? "animate-flip-in-x animate-delay-900 opacity-100 duration-300 delay-1000"
-                      : "opacity-0"
-                  }`}
-                >
-                  {" "}
-                  <img
-                    className="w-full h-full"
-                    src="/images/germany.svg"
-                    alt=""
-                  />
-                </div>
-                <div
-                  className={`w-12 h-12 rounded-full  border-[#3A3838] ${
-                    footerInView
-                      ? "animate-flip-in-x animate-delay-900 opacity-100 duration-300 delay-1000"
-                      : "opacity-0"
-                  }`}
-                >
-                  {" "}
-                  <img
-                    className="w-full h-full"
-                    src="/images/algeria.svg"
-                    alt=""
-                  />
-                </div>
-                <div
-                  className={`w-12 h-12 rounded-full  border-[#3A3838] ${
-                    footerInView
-                      ? "animate-flip-in-x animate-delay-900 opacity-100 duration-300 delay-1000"
-                      : "opacity-0"
-                  }`}
-                >
-                  {" "}
-                  <img
-                    className="w-full h-full"
-                    src="/images/france.svg"
-                    alt=""
-                  />
-                </div>
-                <div
-                  className={`w-12 h-12 rounded-full  border-[#3A3838] ${
-                    footerInView
-                      ? "animate-flip-in-x animate-delay-900 opacity-100 duration-300 delay-1000"
-                      : "opacity-0"
-                  }`}
-                >
-                  {" "}
-                  <img
-                    className="w-full h-full"
-                    src="/images/japan.svg"
-                    alt=""
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div
-        className={`w-full h-0.5 mt-25  bg-[#8B5A48] ${
-          mediaInView
-            ? "duration-2000 transition scale-x-100 opacity-70 "
-            : "scale-x-0 opacity-30"
-        }`}
-      ></div>
+    <footer id="contact" className="scroll-mt-20 border-t border-[#8B5A48] bg-[radial-gradient(ellipse_at_top,rgba(38,26,22,0.85),transparent_65%)] px-5 pt-24 pb-10 text-center">
+      <h2 className="text-5xl font-extrabold tracking-tight text-[#D6D5D6] md:text-7xl">Let’s start.</h2>
+      <p className="mt-4 text-[#8A8A8C]">Tell us about your business and the website you have in mind.</p>
 
-      <div
-        ref={mediaRef}
-        className="flex space-x-6 items-center justify-center mt-[7%]"
-      >
-        <div
-          className={`lg:h-13 lg:w-13 h-auto md:h-12  hover:border-[#B4785E] border-[#3A3838] border overflow-hidden  p-2 hover:animate-heartbeat rounded-full ${
-            mediaInView
-              ? "animate-flip-in-x opacity-100 transition duration-300"
-              : "opacity-0"
-          }`}
-        >
-          <a href="https://x.com/El_cazzador01" target="_blank">
-            <img className="w-full h-full " src="images/twitter.svg" alt="" />
-          </a>
-        </div>
-        <div
-          className={`lg:h-13 lg:w-13 h-auto md:h-12  hover:border-[#B4785E] border-[#3A3838] border overflow-hidden  p-2 hover:animate-heartbeat rounded-full ${
-            mediaInView
-              ? "animate-flip-in-x opacity-100 transition duration-300"
-              : "opacity-0"
-          }`}
-        >
-          <a
-            href="https://www.facebook.com/profile.php?id=61583826608232"
-            target="_blank"
-          >
-            <img className="w-full h-full " src="images/facebook.svg" alt="" />
-          </a>
-        </div>
-        <div
-          className={`lg:h-13 lg:w-13 h-auto md:h-12  hover:border-[#B4785E] border-[#3A3838] border overflow-hidden  p-2 hover:animate-heartbeat rounded-full ${
-            mediaInView
-              ? "animate-flip-in-x opacity-100 transition duration-300"
-              : "opacity-0"
-          }`}
-        >
-          <a href="https://www.instagram.com/cazzador01/" target="_blank">
-            <img className="w-full h-full " src="images/instagram.svg" alt="" />
-          </a>
-        </div>
-        <div
-          className={`lg:h-13 lg:w-13 h-auto md:h-12  hover:border-[#B4785E] border-[#3A3838] border overflow-hidden  p-2 hover:animate-heartbeat rounded-full ${
-            mediaInView
-              ? "animate-flip-in-x opacity-100 transition duration-300"
-              : "opacity-0"
-          }`}
-        >
-          <a
-            href="https://www.linkedin.com/in/adam-yakoub-28635221a/"
-            target="_blank"
-          >
-            <img className="w-full h-full " src="images/linkedin.svg" alt="" />
-          </a>
-        </div>
-        <div
-          className={`lg:h-13 lg:w-13 h-auto md:h-12  hover:border-[#B4785E] border-[#3A3838] border overflow-hidden  p-2 hover:animate-heartbeat rounded-full ${
-            mediaInView
-              ? "animate-flip-in-x opacity-100 transition duration-300"
-              : "opacity-0"
-          }`}
-        >
-          <a
-            href="https://github.com/Adam-dev-sic?tab=repositories"
-            target="_blank"
-          >
-            <img className="w-full h-full " src="images/github.svg" alt="" />
-          </a>
-        </div>
-        {/* https://www.linkedin.com/in/adam-yakoub-28635221a/ */}
-        {/* <div
-          className={`lg:h-13 lg:w-13 h-auto md:h-12  hover:border-[#B4785E] border-[#3A3838] border overflow-hidden  p-2 hover:animate-heartbeat rounded-full ${
-            mediaInView
-              ? "animate-flip-in-x opacity-100 transition duration-300"
-              : "opacity-0"
-          }`}
-        >
-          <img className="w-full h-full " src="images/slack.svg" alt="" />
-        </div> */}
+      <a href="mailto:adamforbusiness01@gmail.com" className="mt-10 inline-block break-all border-b-2 border-[#8B5A48] pb-2 text-xl font-bold text-[#E5AC8B] transition-colors hover:border-[#E5AC8B] md:text-4xl">
+        adamforbusiness01@gmail.com
+      </a>
+      <div className="mt-6">
+        <a href="tel:+213553567938" className="text-lg font-semibold text-[#D6D5D6] hover:text-[#E5AC8B] md:text-2xl">
+          +213 553 567 938
+        </a>
       </div>
-    </div>
+
+      <div className="mt-12 flex flex-wrap items-center justify-center gap-3">
+        <img src="/images/language.svg" alt="" className="h-8 w-8" />
+        <span className="mr-2 text-sm text-[#8A8A8C]">We speak</span>
+        {FLAGS.map(([file, name]) => (
+          <img key={file} src={`/images/${file}.svg`} alt={name} title={name} className="h-9 w-9 rounded-full transition-transform hover:-translate-y-1" />
+        ))}
+      </div>
+
+      <div className="mx-auto mt-16 flex max-w-5xl flex-col-reverse items-center justify-between gap-6 border-t border-[#3A3838] pt-8 sm:flex-row">
+        <p className="text-sm text-[#8A8A8C]">© {new Date().getFullYear()} Apex Flow</p>
+        <div className="flex gap-3">
+          {SOCIALS.map(([name, href]) => (
+            <a key={name} href={href} target="_blank" rel="noreferrer" aria-label={name} className="h-11 w-11 rounded-full border border-[#3A3838] p-2.5 transition hover:-translate-y-1 hover:border-[#B4785E]">
+              <img src={`/images/${name}.svg`} alt="" className="h-full w-full" />
+            </a>
+          ))}
+        </div>
+      </div>
+    </footer>
   );
 }
 
