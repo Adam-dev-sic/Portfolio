@@ -74,15 +74,24 @@ const PROJECTS = [
     ],
   },
   {
-    title: "Garrow",
-    href: null,
-    image: "/images/garrow.png",
+    title: "Northline",
+    href: "https://construction-omega-jet.vercel.app/",
+    image: "/images/northline.jpg",
     description:
-      "A goal-tracking system that helps you organize and link yearly, monthly, weekly, and daily goals. Set progress percentages, manage points, and track achievements while keeping everything interconnected. Designed to motivate, visualize progress, and make goal-setting fun and rewarding.",
+      "A website for a construction company offering renovations, custom millwork and commercial interiors. It presents services, projects, reviews and common questions, and invites visitors to book a consultation.",
     tech: [
       { label: "React", color: TECH },
-      { label: "(Vite)", color: TECH },
-      { label: "Node", color: TECH },
+      { label: "Tailwind", color: TECH },
+    ],
+  },
+  {
+    title: "Halo & Root",
+    href: "https://hair-saloon-pied.vercel.app/",
+    image: "/images/haloroot.jpg",
+    description:
+      "A website for a hair studio specialising in wigs, braids, locs, colour and cuts. Visitors can browse services, the lookbook, team, reviews and policies, with booking one click away.",
+    tech: [
+      { label: "React", color: TECH },
       { label: "Tailwind", color: TECH },
     ],
   },
@@ -141,7 +150,7 @@ function ProjectCard({ project, wide }) {
   );
 }
 
-const WORK = ["Garrow", "Fashionist", "The Remuda", "Golden Orchard", "Netflix Copy"]
+const WORK = ["Northline", "Halo & Root", "Fashionist", "The Remuda", "Golden Orchard", "Netflix Copy"]
   .map((name) => PROJECTS.find((p) => p.title === name));
 
 const STACK = [["react", "React"], ["javascript", "JavaScript"], ["html", "HTML"], ["css", "CSS"], ["php", "PHP"], ["laravel", "Laravel"], ["mysql", "MySQL"], ["postgresql", "PostgreSQL"], ["prisma", "Prisma"]];
@@ -192,7 +201,7 @@ function Body() {
           <h2 className="mb-10 text-4xl font-extrabold text-[#D6D5D6] md:text-5xl">Selected work</h2>
           <div className="grid gap-7 md:grid-cols-2">
             {WORK.map((project, i) => (
-              <ProjectCard key={project.title} project={project} wide={i === 0} />
+              <ProjectCard key={project.title} project={project} />
             ))}
           </div>
         </section>
